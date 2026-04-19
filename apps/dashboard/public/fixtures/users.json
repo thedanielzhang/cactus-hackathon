@@ -1,0 +1,12 @@
+[
+  {
+    "id": "alice",
+    "display_name": "Alice",
+    "email": "alice@example.com"
+  },
+  {
+    "id": "bob",
+    "display_name": "Bob",
+    "email": "bob@example.com"
+  }
+]

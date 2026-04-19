@@ -1,0 +1,16 @@
+{
+  "response": "",
+  "functionCalls": [
+    {
+      "name": "review_staged_call",
+      "arguments": {
+        "reason": "Insufficient evidence either way.",
+        "decision": "defer",
+        "confidence": 0.5
+      }
+    }
+  ],
+  "thinking": null,
+  "timeToFirstTokenMs": 234,
+  "totalTimeMs": 812
+}

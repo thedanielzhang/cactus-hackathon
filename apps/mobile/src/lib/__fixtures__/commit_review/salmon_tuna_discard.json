@@ -1,0 +1,17 @@
+{
+  "response": "",
+  "functionCalls": [
+    {
+      "name": "review_staged_call",
+      "arguments": {
+        "reason": "Speaker explicitly superseded salmon with tuna within the same topic; the salmon staging is stale and should not commit.",
+        "decision": "discard",
+        "confidence": 0.95
+      }
+    }
+  ],
+  "thinking": null,
+  "timeToFirstTokenMs": 198,
+  "totalTimeMs": 745,
+  "confidence": 0.95
+}

@@ -30,7 +30,6 @@ To kill immediately (also kills any in-flight team lead session):
 Configuration via env vars:
     CLAUDE_BIN                  default: "claude"
     CLAUDE_MODEL                default: "claude-opus-4-7"
-    CLAUDE_MAX_TURNS            default: 300
     MAX_CONSECUTIVE_FAILURES    default: 5
     MAX_TOTAL_ITERATIONS        default: 200
     MAX_WALL_CLOCK_HOURS        default: 10
@@ -61,7 +60,6 @@ IDLE_MARKER = SUPERVISOR_DIR / "phase6-idle-marker"
 
 CLAUDE_BIN = os.environ.get("CLAUDE_BIN", "claude")
 CLAUDE_MODEL = os.environ.get("CLAUDE_MODEL", "claude-opus-4-7")
-CLAUDE_MAX_TURNS = int(os.environ.get("CLAUDE_MAX_TURNS", "300"))
 MAX_CONSECUTIVE_FAILURES = int(os.environ.get("MAX_CONSECUTIVE_FAILURES", "5"))
 MAX_TOTAL_ITERATIONS = int(os.environ.get("MAX_TOTAL_ITERATIONS", "200"))
 MAX_WALL_CLOCK_HOURS = float(os.environ.get("MAX_WALL_CLOCK_HOURS", "10"))
@@ -182,14 +180,13 @@ def spawn_team_lead(iteration: int) -> int:
     prompt = build_prompt(iteration)
     log(
         f"Spawning team lead (iter {iteration}, model {CLAUDE_MODEL}, "
-        f"bin {CLAUDE_BIN}, max-turns {CLAUDE_MAX_TURNS})"
+        f"bin {CLAUDE_BIN}, no max-turns cap)"
     )
     cmd = [
         CLAUDE_BIN,
         "--print",
         "--dangerously-skip-permissions",
         "--model", CLAUDE_MODEL,
-        "--max-turns", str(CLAUDE_MAX_TURNS),
         "--",
         prompt,  # positional arg — avoids stdin truncation bug #7263
     ]
@@ -226,7 +223,7 @@ def main() -> None:
     log("=" * 60)
     log(
         f"Supervisor start. Repo={REPO}. STOP file={STOP_FILE}. "
-        f"Model={CLAUDE_MODEL}. Max-turns={CLAUDE_MAX_TURNS}. "
+        f"Model={CLAUDE_MODEL}. No max-turns cap. "
         f"Max consecutive failures={MAX_CONSECUTIVE_FAILURES}. "
         f"Max total iterations={MAX_TOTAL_ITERATIONS}. "
         f"Max wall-clock hours={MAX_WALL_CLOCK_HOURS}."

@@ -1,0 +1,7 @@
+{
+  "response": "this is not parseable nonsense without braces",
+  "functionCalls": [],
+  "thinking": null,
+  "timeToFirstTokenMs": 100,
+  "totalTimeMs": 300
+}

@@ -1,0 +1,49 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "/no_think You are an on-device staging agent. Decide which tools to stage for the current topic. Output via the STAGE_CALLS function."
+    },
+    {
+      "role": "user",
+      "content": "Recent transcript: Alice: I need 15 pounds of salmon for tomorrow. Bob: Let me check what we have."
+    }
+  ],
+  "options": {
+    "temperature": 0,
+    "topK": 1,
+    "maxTokens": 160,
+    "stopSequences": ["<start_function_response>", "<|im_end|>", "<end_of_turn>"],
+    "forceTools": true,
+    "telemetryEnabled": false,
+    "enableThinking": false
+  },
+  "tools": [
+    {
+      "name": "STAGE_CALLS",
+      "description": "Stage tool calls for the current topic.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "topic_guess": {
+            "type": "string",
+            "description": "Coarse label for the current conversational topic."
+          },
+          "staged_tool_calls": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tool": {"type": "string"},
+                "args": {"type": "object"},
+                "rationale": {"type": "string"}
+              },
+              "required": ["tool", "args", "rationale"]
+            }
+          }
+        },
+        "required": ["topic_guess", "staged_tool_calls"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "workstream_id": "WS-09",
+  "status": "complete",
+  "phase": "1.2",
+  "iteration_count": 2,
+  "last_dispatch_ts": "2026-04-19T02:58:00Z",
+  "outputs_on_disk": [
+    "packages/dispatcher/src/types.ts",
+    "packages/dispatcher/src/dispatcher.ts",
+    "packages/dispatcher/src/reducer.ts",
+    "packages/dispatcher/src/canonical.ts",
+    "packages/dispatcher/src/envelope-factory.ts",
+    "packages/dispatcher/src/useDispatcherState.ts",
+    "packages/dispatcher/src/test-utils.ts",
+    "packages/dispatcher/src/index.ts",
+    "packages/dispatcher/src/test-utils.test.ts",
+    "packages/dispatcher/src/dedup.test.ts",
+    "packages/dispatcher/src/commit-idempotency.test.ts",
+    "packages/dispatcher/src/getStagedForTopic.test.ts",
+    "packages/dispatcher/src/ordering.test.ts",
+    "packages/dispatcher/src/registry.test.ts",
+    "packages/dispatcher/src/contracts.test.ts",
+    "packages/dispatcher/src/salmon-replay.test.ts",
+    "packages/dispatcher/package.json",
+    "packages/dispatcher/tsconfig.json",
+    "packages/dispatcher/vitest.config.ts"
+  ],
+  "summary_path": "worklog/WS-09/SUMMARY.md",
+  "acceptance_passed": true,
+  "acceptance_note": "Salmon-fixture replay acceptance test passes (salmon-replay.test.ts — 2/2). Reads fixtures/events/salmon.jsonl event-by-event through real Dispatcher with MockToolExecutor; final DispatcherState exactly matches expected (8 utterances, topic_close active, 3 committed with status:ok results, 0 staged/discarded, executor invoked exactly 3 times, staged->committed->result transition order preserved per staging_id). No network.",
+  "regression_passed": true,
+  "regression_note": "pnpm --filter @cactus/dispatcher test: 49/49 across 8 test files (test-utils, dedup U1, commit-idempotency U2, getStagedForTopic U4, ordering U5, registry, contracts C1/C2, salmon-replay acceptance). pnpm --filter @cactus/api-types test: 39/39 green (no upstream regressions). pnpm exec tsc --noEmit in packages/dispatcher: clean. scripts/no-inline-events.sh: pre-existing test-file violations only, tracked by DEC-008, not WS-09's R-ID to fix.",
+  "decisions_to_record": [],
+  "escalations": [],
+  "dependencies": {
+    "WS-00": "complete — payload types + EventEnvelope imported from @cactus/api-types/events subpath. canonicalArgsJson logic is byte-duplicated in packages/dispatcher/src/canonical.ts to preserve the framework-free / no-node:crypto constraint (DEC-003 rules honored)."
+  },
+  "process_hack": "Agent/Task subagent-dispatch tool unavailable in this runtime (consistent with 7/8 session-3 batch-1 leads' reports). Per DEC-009, WS-lead directly authored and verified code rather than dispatching impl+verif subagents. Session 2 did the impl authoring; session 3 was verify-and-sync-worklog only (prior session left SUMMARY/state.json at Phase 1.1 wording despite completing Phase 1.2 on disk).",
+  "notes": "Real Phase 1.2 implementation is shipped end-to-end: reducer.ts drives all state transitions; dispatcher.ts is a thin shell wiring listeners, executor invocations, and optional transport emits; useDispatcherState has a real module-scoped callId->handle registry. Framework-free core preserved — useDispatcherState is the only file importing react. envelope-factory.ts is the single concentration point for the dispatcher's locally-emitted tool_result envelopes (allow-listed in no-inline-events.sh). Salmon replay runs against the actual fixture at /Users/danielzhang/src/cactus-hackathon/fixtures/events/salmon.jsonl (per FIXTURE NOTE in brief)."
+}

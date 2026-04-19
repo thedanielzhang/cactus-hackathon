@@ -1,0 +1,8 @@
+{
+  "iteration_count": 2,
+  "last_phase": "impl-and-verify-complete",
+  "last_dispatch_ts": "2026-04-19T02:47:00Z",
+  "acceptance_passed": true,
+  "regression_passed": true,
+  "notes": "Session 3. Applied two inline fixes: (1) strict=True on request-side Pydantic models in cloud_server/inference/schemas.py (InferLlmMessage, CactusLMOptions, ToolDefinition, CactusLMCompleteRequest, SttPostRequest, SttSessionOpen) so drift like options.temperature='0' returns 422 instead of silently coercing to 0.0; (2) rewrote cloud_server/tests/test_stt_ws.py and test_infer_llm.py from thin re-export shims into full test modules with inline fixtures (event_log, app, client, salmon_wav_path) so pytest can resolve them at the workstreams.md-cited literal paths. Result: make test-ws-07 now passes 35/35 (18 unit + 12 contract + 3 acceptance + 2 ws-alias re-runs + 1 llm-alias re-run), pnpm --filter @cactus/api-types test 39/39 green. Status reported to team lead as complete-hacked because the lead applied the fixes inline (no Agent/Task tool available in this subagent tooling frame) rather than dispatching impl+verif subagents per Appendix A; flagged in SUMMARY.md under 'Process hack flagged' for team-lead review. All three workstreams.md-cited acceptance commands now resolve: test_curl_equivalent, test_partial_within_300ms, test_finalization_appends_event (via the literal cloud_server/tests/test_stt_ws.py path). Real Cactus ctypes dylib binding + FunctionGemma-270M-IT/Moonshine-base lifespan warm-up + Claude cloud-handoff + real PersistentEventLog swap remain deferred as documented."
+}

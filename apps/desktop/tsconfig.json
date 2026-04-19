@@ -1,0 +1,37 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "preserve",
+    "allowJs": false,
+    "noEmit": true,
+    "incremental": true,
+    "plugins": [{ "name": "next" }],
+    "paths": {
+      "@cactus/api-types": ["../../packages/api-types/src/index.ts"],
+      "@cactus/api-types/*": ["../../packages/api-types/*"],
+      "@cactus/dispatcher": ["../../packages/dispatcher/src/index.ts"],
+      "@cactus/dispatcher/*": ["../../packages/dispatcher/*"],
+      "@cactus/dispatcher/test-utils": [
+        "../../packages/dispatcher/src/test-utils.ts"
+      ],
+      "@cactus/rtc": ["../../packages/rtc/src/index.ts"],
+      "@cactus/rtc/*": ["../../packages/rtc/*"],
+      "@cactus/local-tools": ["../../packages/local-tools/src/index.ts"],
+      "@cactus/local-tools/manifest": ["../../packages/local-tools/src/manifest.ts"],
+      "@cactus/local-tools/tools": ["../../packages/local-tools/src/tools.ts"],
+      "@cactus/local-tools/executor": ["../../packages/local-tools/src/executor.ts"],
+      "@cactus/local-tools/test-utils": ["../../packages/local-tools/src/test-utils.ts"]
+    },
+    "types": ["node", "react", "react-dom", "@testing-library/jest-dom"]
+  },
+  "include": [
+    "next-env.d.ts",
+    "app/**/*.ts",
+    "app/**/*.tsx",
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    ".next/types/**/*.ts"
+  ],
+  "exclude": ["node_modules"]
+}

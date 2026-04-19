@@ -1,0 +1,24 @@
+{
+  "workstream_id": "WS-05",
+  "status": "complete",
+  "phase": "1.2",
+  "iteration_count": 2,
+  "last_dispatch_ts": "2026-04-19T10:25:00Z",
+  "mocks_published_at": [
+    "cloud_server/projections/topic_stub.py",
+    "cloud_server/projections/__init__.py",
+    "cloud_server/projections/topic.py"
+  ],
+  "summary_path": "worklog/WS-05/SUMMARY.md",
+  "acceptance_passed": true,
+  "acceptance_note": "make test-ws-05 -> 23 passed (U-1..U-7, C-1/C-2/C-4, I-1..I-4, A-1+A-2, R-1+R-2, plus 5 helpers). A-1: salmon.jsonl yields >=3 topic_changed events with intro + closing cluster labels. A-2: manual_advance synchronous. Heuristic detector (LLM-free) so acceptance is hermetic.",
+  "regression_passed": true,
+  "regression_note": "In-file R-1 (TopicChangedPayload field set pinned) + R-2 (no inline topic_changed literals in cloud_server/projections/) both pass. scripts/no-inline-events.sh is globally red (81 violations) across the repo but not caused by WS-05 production code; DEC-008 allow-listing edit has not landed on main.",
+  "decisions_to_record": [],
+  "escalations": [],
+  "dependencies": {
+    "WS-00": "complete (schemas + envelope importable)",
+    "WS-01": "stub on disk (cloud_server/events/stub.py:InMemoryEventLog with EventLogProtocol); persistence.py also present"
+  },
+  "notes": "Session 3 complete. Agent tool absent from workstream-lead session toolset; impl + verif performed inline as proxy with worklogs mirroring the structured agent artifacts. Fix: U-2 shift-detection regression in _HeuristicAnalyzer (segment-pool/label-pool split + continuation override). Makefile test-ws-05 target added."
+}

@@ -1,0 +1,13 @@
+EXAMPLE — discard a contradicted staging:
+Resolved topic: "negotiating quantity"
+Staged call: check_local_inventory({"item": "salmon"})
+Transcript:
+- self: "I need salmon for tomorrow"
+- self: "actually, make that tuna instead"
+- self: "fifteen pounds of tuna"
+Critic output:
+{
+  "reason": "Speaker explicitly superseded salmon with tuna within the same topic; the salmon staging is stale.",
+  "decision": "discard",
+  "confidence": 0.95
+}

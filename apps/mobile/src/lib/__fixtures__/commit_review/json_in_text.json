@@ -1,0 +1,7 @@
+{
+  "response": "Sure, here is my review: { \"reason\": \"Speaker contradicted within topic.\", \"decision\": \"discard\", \"confidence\": 0.7 }",
+  "functionCalls": [],
+  "thinking": null,
+  "timeToFirstTokenMs": 312,
+  "totalTimeMs": 901
+}

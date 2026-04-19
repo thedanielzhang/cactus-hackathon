@@ -1,0 +1,68 @@
+{
+  "workstream": "WS-10",
+  "r_ids": ["R-09"],
+  "phase": "1.2-impl-and-verify",
+  "status": "green",
+  "iteration_count": 1,
+  "last_phase": "C-verify",
+  "last_dispatch_ts": "2026-04-19T09:58:24Z",
+  "acceptance_signal": {
+    "description": "localTools.update_local_todo.execute({item:'salmon', status:'done'}) round-trips through a fresh LocalStore instance (simulated restart).",
+    "verified_by": "packages/local-tools/src/__tests__/acceptance/restart-round-trip.test.ts::update_local_todo writes survive a fresh LocalStore instance",
+    "deferred_to": null
+  },
+  "verification": {
+    "make_target": "test-ws-10",
+    "test_files_passed": 8,
+    "tests_passed": 43,
+    "tests_failed": 0,
+    "typecheck": "clean",
+    "runtime_ms": 482
+  },
+  "published_artifacts": {
+    "shared_package": "packages/local-tools",
+    "shared_package_files": {
+      "manifest": "packages/local-tools/src/manifest.ts",
+      "tools": "packages/local-tools/src/tools.ts",
+      "executor": "packages/local-tools/src/executor.ts",
+      "test_utils": "packages/local-tools/src/test-utils.ts",
+      "barrel": "packages/local-tools/src/index.ts"
+    },
+    "mobile": {
+      "manifest": "apps/mobile/src/tools/manifest.ts",
+      "registry": "apps/mobile/src/tools/local.ts",
+      "store": "apps/mobile/src/tools/store.ts"
+    },
+    "desktop": {
+      "manifest": "apps/desktop/src/tools/manifest.ts",
+      "registry": "apps/desktop/src/tools/local.ts",
+      "store": "apps/desktop/src/tools/store.ts"
+    }
+  },
+  "tool_names": ["update_local_todo", "check_local_inventory"],
+  "tool_kind_literal": "local",
+  "storage_key": "@cactus/local-tools/state",
+  "upstream_contracts_used": {
+    "@cactus/api-types": ["ToolResultPayload"],
+    "@cactus/dispatcher": ["ExecCtx", "LocalStore", "ToolExecutor"]
+  },
+  "downstream_consumers_unblocked": ["WS-13", "WS-14", "WS-15"],
+  "execute_bodies_stubbed": true,
+  "storage_adapters_stubbed": true,
+  "storage_adapter_notes": "ExpoFileSystemStore + IdbKeyvalStore use dynamic imports — forward-compatible; autonomous tests use InMemoryStore / InMemoryFsStore from @cactus/local-tools/test-utils per test-plan §Autonomy notes Option A.",
+  "deferred_to_followup": [
+    "Real expo-file-system / idb-keyval deps in apps' package.json (apps not yet Expo/Next-initialized)",
+    "Dev-client smoke test (demo-dry-run gate, not autonomous CI)",
+    "scripts/export-local-manifest.ts TS→JSON bridge for WS-13 Python consumer",
+    "packages/dispatcher/src/__tests__/integration/local-tools.test.ts (WS-09-owned)"
+  ],
+  "escalations": [],
+  "dec_compliance": {
+    "DEC-001": "not_applicable (WS-10 emits ToolResultPayload.kind='tool_result'; registry kind='local' is metadata-only)",
+    "DEC-009": "operated_under_fallback (verification-only pass, files pre-existed, no Agent subagent dispatch attempted)"
+  },
+  "worklog_entries": [
+    "worklog/WS-10/impl-mocks-1-20260419T085740Z.md"
+  ],
+  "timestamp_utc": "2026-04-19T09:58:24Z"
+}

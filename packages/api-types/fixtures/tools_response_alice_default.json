@@ -1,0 +1,153 @@
+{
+  "tools": [
+    {
+      "name": "check_local_inventory",
+      "kind": "local",
+      "description": "Check on-device inventory JSON for the given item; return count.",
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "item"
+        ]
+      },
+      "enabled": true
+    },
+    {
+      "name": "update_local_todo",
+      "kind": "local",
+      "description": "Mark a local todo as done or pending.",
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "done",
+              "pending"
+            ]
+          }
+        },
+        "required": [
+          "item",
+          "status"
+        ]
+      },
+      "enabled": true
+    },
+    {
+      "name": "log_purchase_to_sheet",
+      "kind": "cloud",
+      "description": "Append a purchase row (item, quantity, unit price) to the team's shared Google Sheet.",
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string",
+            "minLength": 1
+          },
+          "qty": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "unit_price": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "item",
+          "qty",
+          "unit_price"
+        ],
+        "additionalProperties": false
+      },
+      "enabled": true
+    },
+    {
+      "name": "add_to_google_tasks",
+      "kind": "cloud",
+      "description": "Add a task to the caller's Google Tasks default list.",
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "enabled": true
+    },
+    {
+      "name": "create_google_calendar_event",
+      "kind": "cloud",
+      "description": "Create an event on the caller's primary Google Calendar.",
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "start": {
+            "type": "string",
+            "description": "RFC-3339 timestamp"
+          },
+          "end": {
+            "type": "string",
+            "description": "RFC-3339 timestamp"
+          },
+          "attendees": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "start",
+          "end"
+        ],
+        "additionalProperties": false
+      },
+      "enabled": true
+    },
+    {
+      "name": "debug_oncall_issue",
+      "kind": "cloud",
+      "description": "Run a multi-phase RCA draft via the cloud LLM-reasoning workflow.",
+      "args_schema": {
+        "type": "object",
+        "properties": {
+          "error_text": {
+            "type": "string"
+          },
+          "hypothesis": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error_text"
+        ]
+      },
+      "enabled": true
+    }
+  ]
+}

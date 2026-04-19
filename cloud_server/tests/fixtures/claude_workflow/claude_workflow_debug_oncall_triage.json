@@ -1,0 +1,5 @@
+{
+  "_schema_version": 1,
+  "symptoms": ["KafkaTimeoutError at 12:04"],
+  "severity": "high"
+}

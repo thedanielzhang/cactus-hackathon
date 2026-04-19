@@ -1,0 +1,36 @@
+{
+  "workstream_id": "WS-08",
+  "status": "complete",
+  "mode": "impl-and-verify",
+  "iteration_count": 2,
+  "last_phase": "phase-C-final-verify",
+  "last_dispatch_ts": "2026-04-19T02:41:19Z",
+  "acceptance_passed": true,
+  "regression_passed": false,
+  "regression_note": "make test-ws-08 passes 30/30. make test-ws-00 fails on cross-WS no-inline-events drift (81 violations across packages/dispatcher, cloud_server/tools/direct, apps/desktop, apps/dashboard, and test files that should have been allow-listed per DEC-008). Two of the 81 are WS-08 production (commit-loop.ts lines 156, 183) — structurally required by Zod discriminated-union payload construction, same pattern as WS-09 envelope-factory.ts already allow-listed. Not a WS-08 defect; escalated to team-lead.",
+  "mocks_published_at": [
+    "apps/mobile/src/lib/commitReview.ts",
+    "apps/mobile/src/agent/commit-loop.ts",
+    "apps/mobile/src/lib/__fixtures__/commit_review/",
+    "fixtures/events/salmon_tuna_discard.jsonl"
+  ],
+  "depends_on": {
+    "WS-00": "complete (schemas imported)",
+    "WS-06": "pending (shared Cactus runtime; process coupling handled via LMComplete DI — no source-level dep)",
+    "WS-09": "mocks-published (createMockDispatcher test-utils consumed; real reducer is drop-in when it lands)"
+  },
+  "tests_run": {
+    "command": "make test-ws-08",
+    "passed": 30,
+    "failed": 0,
+    "files": [
+      "src/lib/__tests__/ws-08-commitReview.test.ts (14)",
+      "src/lib/__tests__/ws-08-contract.test.ts (5)",
+      "src/agent/__tests__/ws-08-commit-loop.test.ts (10)",
+      "src/agent/__integration__/ws-08-commit-review-integration.test.ts (1)"
+    ],
+    "acceptance_test_id": "I-1 / A-1 (salmon→tuna contradiction)",
+    "acceptance_result": "pass"
+  },
+  "notes": "Phase 1.2 real impl was on disk from a prior session — resume note 'zero impl/verif files' was stale. All 30 tests pass including the salmon→tuna acceptance gate. Agent tool unavailable in this session; verification run inline via `make test-ws-08` (the declared acceptance command). Regression hook (no-inline-events.sh) has cross-WS drift escalated to team-lead — not a WS-08 defect."
+}

@@ -1,0 +1,50 @@
+{
+  "id": "call_oncall_demo",
+  "caller_id": "alice",
+  "callee_id": "bob",
+  "started_at": "2026-04-19T19:00:00Z",
+  "ended_at": null,
+  "parts": [
+    {
+      "kind": "utterance",
+      "ts": "2026-04-19T19:00:02.100Z",
+      "seq": 1,
+      "payload": {
+        "speaker": "self",
+        "text": "Bob, the API is on fire. PagerDuty keeps paging.",
+        "confirmed": true
+      }
+    },
+    {
+      "kind": "topic_changed",
+      "ts": "2026-04-19T19:00:02.200Z",
+      "seq": 2,
+      "payload": {
+        "topic_id": "t1",
+        "label": "on-call issue"
+      }
+    },
+    {
+      "kind": "tool_staged",
+      "ts": "2026-04-19T19:00:03.100Z",
+      "seq": 3,
+      "staging_id": "oncall001aa1",
+      "payload": {
+        "tool": "debug_oncall_issue",
+        "args": { "service": "api-gateway", "window_min": 15 },
+        "reason": "Caller reported API incident; gather PagerDuty + Datadog context."
+      }
+    },
+    {
+      "kind": "tool_committed",
+      "ts": "2026-04-19T19:00:08.300Z",
+      "seq": 4,
+      "staging_id": "oncall001aa1",
+      "payload": {
+        "tool": "debug_oncall_issue",
+        "args": { "service": "api-gateway", "window_min": 15 },
+        "result_summary": "3 PD incidents in last 15m; DD error-rate spike starting 18:57Z."
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "_schema_version": 1,
+  "checks": [
+    {
+      "hypothesis_label": "broker rebalance during deploy",
+      "supported": true,
+      "evidence": "Broker logs show partition reassignment at 12:03:58, 6s before the error."
+    },
+    {
+      "hypothesis_label": "client misconfigured retry backoff",
+      "supported": false,
+      "evidence": "Client retry config unchanged from prior healthy deploy."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "@cactus/mobile",
+  "version": "0.0.0",
+  "private": true,
+  "description": "iOS RN app (WS-14 R-15/R-16/R-17 + WS-06 R-24/R-05 + WS-10 local-tools wiring). WS-14 tests run under vitest with a small react-native shim aliasing primitives to web equivalents per test-plan-design-ws-14.md §Autonomy notes.",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@cactus/api-types": "workspace:*",
+    "@cactus/dispatcher": "workspace:*",
+    "@cactus/local-tools": "workspace:*",
+    "@cactus/rtc": "workspace:*",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.7",
+    "happy-dom": "^20.9.0",
+    "msw": "^2.13.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "5.6.3",
+    "vitest": "2.1.4"
+  }
+}

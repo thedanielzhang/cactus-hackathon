@@ -1,0 +1,5 @@
+{
+  "_schema_version": 1,
+  "summary": "Root cause: broker rebalance during deploy.",
+  "body": "During the 12:00-12:10 deploy window, broker rebalance triggered partition reassignment at 12:03:58. The KafkaTimeoutError at 12:04 surfaced because client requests landed mid-rebalance. Recommend staggering broker restarts and increasing client request timeout to span typical rebalance windows."
+}

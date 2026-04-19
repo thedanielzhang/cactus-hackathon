@@ -1,0 +1,42 @@
+{
+  "name": "@cactus/desktop",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Desktop parity client (WS-15, Next.js 15 App Router). Mocks-only scaffolding at WS-15 Phase 1.1; real CP1/CP2/CP3 wiring lands in Phase 1.2.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@cactus/api-types": "workspace:*",
+    "@cactus/dispatcher": "workspace:*",
+    "@cactus/local-tools": "workspace:*",
+    "@cactus/rtc": "workspace:*",
+    "@tanstack/react-query": "^5",
+    "idb-keyval": "^6.2.1",
+    "next": "^15.0.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.2",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.6.2",
+    "@testing-library/react": "^16.0.1",
+    "@types/node": "^20",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@vitest/coverage-v8": "^2.1.4",
+    "happy-dom": "^20.9.0",
+    "jsdom": "^25.0.1",
+    "msw": "^2.4.9",
+    "typescript": "5.6.3",
+    "vitest": "^2.1.9"
+  }
+}

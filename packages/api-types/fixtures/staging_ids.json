@@ -1,0 +1,58 @@
+[
+  {
+    "call_id": "call_demo_salmon_001",
+    "topic_id": "topic_intro",
+    "tool": "check_local_inventory",
+    "args": {"item": "salmon"},
+    "expected": "5f96b73f1c88",
+    "note": "canonical salmon-demo staged call"
+  },
+  {
+    "call_id": "call_demo_salmon_001",
+    "topic_id": "topic_close",
+    "tool": "update_local_todo",
+    "args": {"item": "buy salmon", "status": "done"},
+    "expected": "bf7225fd1233",
+    "note": "on-device todo update at topic close"
+  },
+  {
+    "call_id": "call_demo_salmon_001",
+    "topic_id": "topic_close",
+    "tool": "log_purchase_to_sheet",
+    "args": {"item": "salmon", "pounds": 15, "price": 7},
+    "expected": "a39455ee3fa7",
+    "note": "cloud Sheet append at topic close"
+  },
+  {
+    "call_id": "call_demo_oncall_001",
+    "topic_id": "topic_rca",
+    "tool": "debug_oncall_issue",
+    "args": {"error_text": "TimeoutError in auth.py", "hypothesis": null},
+    "expected": "532fe327f548",
+    "note": "guard: null values in args survive canonicalization"
+  },
+  {
+    "call_id": "call_demo_oncall_001",
+    "topic_id": "topic_rca",
+    "tool": "create_google_calendar_event",
+    "args": {"title": "Post-mortem", "start": "2026-04-20T15:00:00Z", "duration_minutes": 30},
+    "expected": "3f8f82b56e01",
+    "note": "guard: mixed str+int values in args"
+  },
+  {
+    "call_id": "call_unicode",
+    "topic_id": "topic_unicode",
+    "tool": "check_local_inventory",
+    "args": {"item": "saumon à la japonaise"},
+    "expected": "158c183d1a50",
+    "note": "guard: non-ASCII strings (ensure_ascii=false in both languages)"
+  },
+  {
+    "call_id": "call_empty",
+    "topic_id": "topic_empty",
+    "tool": "update_local_todo",
+    "args": {},
+    "expected": "293c2db63f66",
+    "note": "guard: empty args dict still produces a 12-hex staging_id"
+  }
+]

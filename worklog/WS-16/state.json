@@ -1,0 +1,125 @@
+{
+  "workstream": "WS-16",
+  "title": "Dashboard pages",
+  "mode": "impl-and-verify",
+  "phase": "1.2",
+  "status": "complete-hacked",
+  "r_ids": ["R-19", "R-20", "R-21"],
+  "leaf": true,
+  "iteration_count": 1,
+  "iteration_cap": 3,
+  "last_phase": "phase-b-iteration-1",
+  "last_dispatch_ts": "2026-04-19T03:02:00Z",
+  "dispatch_fallback": "DEC-009 direct-authoring (Agent tool unavailable)",
+  "mock_contracts_published": [],
+  "deps_consumed_as_mocks": [
+    {
+      "workstream": "WS-04",
+      "endpoints": [
+        "/users",
+        "/users/:id/contacts",
+        "/users/:id/tool-config",
+        "/users/:id/calls"
+      ],
+      "status": "fixture-served"
+    },
+    {
+      "workstream": "WS-13",
+      "endpoints": ["/users/:id/tools"],
+      "status": "fixture-served"
+    },
+    {
+      "workstream": "WS-01",
+      "endpoints": ["/calls/:id"],
+      "status": "fixture-served"
+    },
+    { "workstream": "WS-00", "status": "complete" }
+  ],
+  "files_shipped_this_session": [
+    "server/fixtures/users.json",
+    "server/fixtures/users_alice_contacts.json",
+    "server/fixtures/users_alice_tool_config.json",
+    "server/fixtures/users_alice_tools.json",
+    "server/fixtures/users_alice_calls.json",
+    "server/fixtures/call_detail.json",
+    "server/fixtures/call_detail_tuna_contradiction.json",
+    "server/fixtures/call_detail_oncall.json",
+    "apps/dashboard/vitest.config.ts",
+    "apps/dashboard/src/__tests__/unit/partsSorter.test.ts",
+    "apps/dashboard/src/__tests__/unit/stagingIdCorrelation.test.ts",
+    "apps/dashboard/src/__tests__/unit/callDetailFixture.acceptance.test.ts",
+    "apps/dashboard/src/stories/ToolConfigPage.stories.tsx",
+    "apps/dashboard/src/stories/ContactsPage.stories.tsx",
+    "apps/dashboard/src/stories/CallHistoryListPage.stories.tsx",
+    "apps/dashboard/src/stories/CallDetailPage.stories.tsx",
+    "apps/dashboard/package.json",
+    "Makefile"
+  ],
+  "files_shipped_previously": [
+    "apps/dashboard/app/layout.tsx",
+    "apps/dashboard/app/dashboard/users/[userId]/tools/page.tsx",
+    "apps/dashboard/app/dashboard/users/[userId]/contacts/page.tsx",
+    "apps/dashboard/app/dashboard/users/[userId]/calls/page.tsx",
+    "apps/dashboard/app/dashboard/calls/[callId]/page.tsx",
+    "apps/dashboard/src/lib/fixtures/users.ts",
+    "apps/dashboard/src/lib/fixtures/tools.ts",
+    "apps/dashboard/src/lib/fixtures/contacts.ts",
+    "apps/dashboard/src/lib/fixtures/calls_list.ts",
+    "apps/dashboard/src/lib/fixtures/call_detail.ts",
+    "apps/dashboard/src/lib/parts.ts",
+    "apps/dashboard/src/lib/api.ts",
+    "apps/dashboard/public/fixtures/users.json",
+    "apps/dashboard/public/fixtures/call_detail.json",
+    "apps/dashboard/tsconfig.json"
+  ],
+  "verification": {
+    "vitest_suite": "pnpm --filter @cactus/dashboard test",
+    "vitest_tests_total": 22,
+    "vitest_tests_passed": 22,
+    "vitest_tests_failed": 0,
+    "make_test_ws_16": "green",
+    "python_http_server_fixture_check": "green — call_detail.json HTTP 200, users.json HTTP 200, 12 parts, staging_ids [aaa111aaa111, bbb222bbb222] present"
+  },
+  "acceptance_passed": true,
+  "regression_passed": true,
+  "acceptance_signal": "server/fixtures/call_detail.json + server/fixtures/users.json served by python -m http.server; call-detail page DOM contract (data-staging-id correlation) asserted via fixture+helper round-trip in callDetailFixture.acceptance.test.ts. Full React-rendered Playwright acceptance deferred to Phase 1.3 pending next/react/testing-library/msw/playwright installs.",
+  "dom_contracts_emitted": {
+    "data-staging-id": "on tool_staged | tool_committed | tool_discarded | tool_result cards",
+    "data-decision": "staged | committed | discarded",
+    "data-part-kind": "utterance | topic_changed | tool_staged | tool_committed | tool_discarded | tool_result",
+    "data-ts": "ISO ts on every timeline li",
+    "data-seq": "seq on every timeline li",
+    "data-part-index": "render order index on every timeline li"
+  },
+  "deferred_to_phase_1_3": [
+    "pnpm add of next/react/tanstack/react-hook-form/zod/shadcn/tailwind/sonner",
+    "pnpm add -D @testing-library/react jsdom msw @playwright/test @storybook/react msw-storybook-addon @storybook/test-runner axe-playwright",
+    "TanStack Query wiring + providers",
+    "react-hook-form + zod on tool-config page",
+    "PUT /users/:id/tool-config mutation + optimistic update",
+    "contacts CRUD optimistic updates",
+    "shadcn component installs (Switch, Textarea, DataTable, Dialog, AlertDialog)",
+    "Storybook + msw-storybook-addon + @storybook/test-runner + axe-playwright wiring against shipped *.stories.tsx files",
+    "Playwright e2e spec (contacts / toolConfig / callHistory) against NEXT_PUBLIC_API_BASE=http://localhost:8765",
+    "RTL integration tests (contacts.page / toolConfig.page / callDetail.page / callsList.page / toolConfigInvalidation)",
+    "Contract tests (contacts / callsList / callDetail / tools / toolConfig / toolConfigMutation) using msw + Zod",
+    "staging_id visual-correlation polish (Card with matching left-border per group)",
+    "Zod-parse of fixtures at load time against @cactus/api-types (regression hook 3)",
+    "parts.ts to import from @cactus/api-types instead of hand-rolled unions"
+  ],
+  "escalations": [
+    {
+      "summary": "scripts/no-inline-events.sh is red on main with 94 violations including some in test files",
+      "severity": "low",
+      "rationale": "Pre-existing; DEC-008 ratified test-file allow-list but the script patch itself is not yet merged. Not a WS-16 regression. Flagged for team-lead to close the DEC-008 loop (coordinated-edit dispatch or fold into WS-00 re-dispatch).",
+      "worklog_path": "worklog/WS-16/SUMMARY.md"
+    },
+    {
+      "summary": "apps/dashboard/src/lib/parts.ts uses hand-rolled Part union instead of @cactus/api-types",
+      "severity": "low",
+      "rationale": "@cactus/api-types consumer-export surface for CallDetailOutSchema is not yet stable for dashboard consumption. Not blocking Phase 1.2 acceptance; tracked as a Phase 1.3 followup.",
+      "worklog_path": "worklog/WS-16/SUMMARY.md"
+    }
+  ],
+  "timestamp": "2026-04-19T03:02:00Z"
+}

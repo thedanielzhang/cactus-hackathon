@@ -1,0 +1,36 @@
+{
+  "name": "@cactus/api-types",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Canonical event envelope + payload Zod schemas (R-27, WS-00) shared across iOS, desktop, dashboard, and dispatcher.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./events": "./src/events.ts",
+    "./staging": "./src/staging.ts",
+    "./signaling": "./src/signaling.ts",
+    "./rest": "./src/rest.ts",
+    "./tools": "./src/tools.ts",
+    "./mocks": "./mocks/msw-handlers.ts",
+    "./msw": "./src/msw/index.ts",
+    "./fixtures/events.json": "./fixtures/events.json",
+    "./fixtures/staging_ids.json": "./fixtures/staging_ids.json",
+    "./fixtures/users.json": "./fixtures/users.json",
+    "./fixtures/contacts.json": "./fixtures/contacts.json",
+    "./fixtures/tools_response_alice_default.json": "./fixtures/tools_response_alice_default.json"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "tsx": "4.19.1",
+    "typescript": "5.6.3",
+    "vitest": "2.1.4"
+  }
+}

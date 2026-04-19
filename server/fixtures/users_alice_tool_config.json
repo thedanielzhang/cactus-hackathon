@@ -1,0 +1,38 @@
+[
+  {
+    "user_id": "alice",
+    "tool_name": "check_local_inventory",
+    "enabled": true,
+    "trigger_override": null
+  },
+  {
+    "user_id": "alice",
+    "tool_name": "update_local_todo",
+    "enabled": true,
+    "trigger_override": "when the user mentions something to remember"
+  },
+  {
+    "user_id": "alice",
+    "tool_name": "log_purchase_to_sheet",
+    "enabled": false,
+    "trigger_override": null
+  },
+  {
+    "user_id": "alice",
+    "tool_name": "send_confirmation_email",
+    "enabled": true,
+    "trigger_override": null
+  },
+  {
+    "user_id": "alice",
+    "tool_name": "schedule_followup",
+    "enabled": false,
+    "trigger_override": null
+  },
+  {
+    "user_id": "alice",
+    "tool_name": "debug_oncall_issue",
+    "enabled": true,
+    "trigger_override": null
+  }
+]

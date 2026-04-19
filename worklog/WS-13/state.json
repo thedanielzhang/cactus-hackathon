@@ -1,0 +1,66 @@
+{
+  "workstream": "WS-13",
+  "workstream_id": "WS-13",
+  "r_ids": ["R-11"],
+  "phase": "1.2",
+  "mode": "impl-and-verify",
+  "status": "done",
+  "lead": "ws-lead-WS-13",
+  "iteration_count": 0,
+  "last_phase": "verified",
+  "last_dispatch_ts": "2026-04-19T08:57:36Z",
+  "verified_at": "2026-04-19T10:00:00Z",
+  "dispatched_at": "2026-04-19T08:57:36Z",
+  "dependencies_declared": ["WS-00", "WS-04", "WS-10", "WS-11", "WS-12"],
+  "dependencies_satisfied": ["WS-00", "WS-04"],
+  "dependencies_stubbed": ["WS-10", "WS-11", "WS-12"],
+  "acceptance_signal": "green",
+  "acceptance_test": "cloud_server/tests/ws_13_test_acceptance.py::test_r11_acceptance_toggle_off_excludes_from_agent_prompt",
+  "make_target": "test-ws-13",
+  "make_target_result": {
+    "pytest": "21 passed, 1 skipped",
+    "pytest_skipped_reason": "I3 requires apps/mobile/scripts/produce_staged_cli.ts (WS-06 deliverable); I3-lite covers Python-side semantics",
+    "vitest": "39 passed",
+    "duration": "pytest 0.11s, vitest 330ms"
+  },
+  "files_written": [
+    "cloud_server/catalog/__init__.py",
+    "cloud_server/catalog/merged_view.py",
+    "cloud_server/catalog/db.py",
+    "cloud_server/tools/catalog.py",
+    "cloud_server/app.py",
+    "cloud_server/tests/conftest.py",
+    "cloud_server/tests/test_tools_catalog_stub.py",
+    "cloud_server/tests/ws_13_test_tool_catalog_merge.py",
+    "cloud_server/tests/ws_13_test_tools_endpoint_contract.py",
+    "cloud_server/tests/ws_13_test_ws04_integration.py",
+    "cloud_server/tests/ws_13_test_acceptance.py",
+    "packages/api-types/src/tools.ts",
+    "packages/api-types/src/index.ts",
+    "packages/api-types/package.json",
+    "packages/api-types/fixtures/tools_response_alice_default.json",
+    "packages/api-types/tests/tools-response.contract.test.ts",
+    "Makefile",
+    "worklog/WS-13/impl-mocks-1-20260419T085736Z.md",
+    "worklog/WS-13/impl-r11-phase-b-1-1776591092158233.md",
+    "worklog/WS-13/verif-1-1776591131867060.md",
+    "worklog/WS-13/SUMMARY.md",
+    "worklog/WS-13/state.json"
+  ],
+  "decisions_made": [
+    "use `kind` (not `tool_kind`) at catalog layer per workstreams.md §WS-13 spec; DEC-001 only applies to payload-level ToolStagedPayload",
+    "args_schema as permissive Record<string, unknown> in Zod (pass-through of registry schema; not a JSON-Schema AST validator)",
+    "set_db_connection_factory(factory) seam avoids hard-coupling router to WS-04 create_app; bare router preserves Phase 1.1 mocks-only contract",
+    "permissive merge: malformed registry rows logged+skipped, orphan config rows silently dropped",
+    "PUT /users/:id/tool-config simulated via direct SQL insert in integration tests until WS-04's real PUT lands (single-line swap-point)"
+  ],
+  "process_hacks": [
+    "DEC-009: Agent tool unavailable in WS-lead runtime; lead directly authored code/tests/Makefile/fixtures"
+  ],
+  "deferred_followups": [
+    "I3 full subprocess into apps/mobile/scripts/produce_staged_cli.ts (WS-06 deliverable)",
+    "Swap _simulate_ws04_put for real client.put() when WS-04 PUT /users/:id/tool-config lands",
+    "tsc --noEmit strict typecheck blocked by pre-existing packages/api-types/tsconfig.json rootDir issue (not WS-13)"
+  ],
+  "escalations": []
+}

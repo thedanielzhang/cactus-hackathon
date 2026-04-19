@@ -1,0 +1,25 @@
+{
+  "name": "@cactus/rtc",
+  "version": "0.0.0",
+  "private": true,
+  "description": "WebRTC transport (R-01, WS-03) — createPeer(opts) on iOS (react-native-webrtc, deferred) + desktop (browser-native, Phase 1.2 shipped). createPeerMock retained for UI development.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./peer": "./src/peer.ts",
+    "./peer.mock": "./src/peer.mock.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@cactus/api-types": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "5.6.3",
+    "vitest": "2.1.4"
+  }
+}

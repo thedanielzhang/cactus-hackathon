@@ -1,0 +1,83 @@
+{
+  "salmon_commit": {
+    "staged": {
+      "kind": "tool_staged",
+      "staging_id": "a1b2c3d4e5f6",
+      "tool": "check_local_inventory",
+      "args": { "item": "salmon" },
+      "rationale": "speaker asked for salmon",
+      "tool_kind": "local"
+    },
+    "resolved_topic": {
+      "kind": "topic_changed",
+      "topic_id": "t1",
+      "label": "negotiating quantity",
+      "prev_topic_id": null,
+      "confidence": 0.82
+    },
+    "critic_raw": {
+      "response": "",
+      "functionCalls": [
+        {
+          "name": "review_staged_call",
+          "arguments": {
+            "reason": "topic resolved; salmon request still valid",
+            "decision": "commit",
+            "confidence": 0.92
+          }
+        }
+      ]
+    },
+    "expected_envelope": {
+      "kind": "tool_committed",
+      "payload": {
+        "kind": "tool_committed",
+        "staging_id": "a1b2c3d4e5f6",
+        "tool": "check_local_inventory",
+        "args": { "item": "salmon" }
+      }
+    }
+  },
+  "tuna_contradiction_discard": {
+    "staged": {
+      "kind": "tool_staged",
+      "staging_id": "f6e5d4c3b2a1",
+      "tool": "check_local_inventory",
+      "args": { "item": "salmon" },
+      "rationale": "speaker initially asked for salmon",
+      "tool_kind": "local"
+    },
+    "resolved_topic": {
+      "kind": "topic_changed",
+      "topic_id": "t1",
+      "label": "switching to tuna",
+      "prev_topic_id": null,
+      "confidence": 0.88
+    },
+    "transcript_slice": [
+      { "speaker": "self", "text": "I need salmon for tomorrow" },
+      { "speaker": "self", "text": "actually, make it tuna" }
+    ],
+    "critic_raw": {
+      "response": "",
+      "functionCalls": [
+        {
+          "name": "review_staged_call",
+          "arguments": {
+            "reason": "speaker superseded salmon with tuna within topic",
+            "decision": "discard",
+            "confidence": 0.95
+          }
+        }
+      ]
+    },
+    "expected_envelope": {
+      "kind": "tool_discarded",
+      "payload": {
+        "kind": "tool_discarded",
+        "staging_id": "f6e5d4c3b2a1",
+        "reason": "speaker superseded salmon with tuna within topic"
+      }
+    }
+  }
+}

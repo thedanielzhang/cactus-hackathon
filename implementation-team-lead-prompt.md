@@ -527,12 +527,18 @@ Phase 6 inner loop:
    each, count prior remediation attempts (look for paired DECs that
    reference the original hack DEC by number — see step 6).
 
-3. **Pick the next hack to attempt.** Priority order:
-   - DECs blocking demo paths that ARE currently passing (highest
-     value: clean a hack without risking the demo).
-   - DECs with the lowest `cost_to_revisit`.
-   - DECs with the fewest prior attempts (give untried hacks a
-     chance before re-trying ones that already failed).
+3. **Pick the next BATCH of hacks to attempt** (parallel where safe):
+   - Sort all `hack`-status DECs by:
+     - DECs blocking a CP demo that CURRENTLY PASSES (highest value:
+       clean a hack while step-5 revert can preserve the demo).
+     - Lowest `cost_to_revisit`.
+     - Fewest prior remediation attempts.
+   - Group the sorted list into a batch of UP TO 3 hacks where every
+     hack in the batch touches a DIFFERENT workstream (use the
+     `Affects: [WS-IDs]` field; reject any candidate whose WS-ID
+     overlaps another already in the batch).
+   - If batch ends up size 1 (no disjoint candidates), proceed
+     one-by-one as a degenerate case.
    - Skip any hack with ≥ 3 failed remediation attempts. Note in
      end-of-turn summary that it's been deferred.
    - If no hacks remain (all clean) OR all remaining hacks have hit
@@ -543,30 +549,36 @@ Phase 6 inner loop:
      Then exit `rc=0`. Supervisor will restart later with escalating
      backoff if STOP is still absent.
 
-4. **Dispatch a hack-remediation coordination agent** (Appendix I,
-   `MODE = hack-remediation`) with brief: "Convert the hack
-   described in DEC-NNN into a clean implementation. Read the DEC
-   for what was sacrificed. Read the relevant workstream's
-   SUMMARY.md and the files mentioned in the hack. Implement the
-   clean fix. Run the affected workstream's `make test-ws-<NN>`,
-   any integration tests touching the affected contracts, and the
-   demo script for whichever CP this hack was preserving. Return
-   pass/fail with details."
+4. **Dispatch the batch in parallel.** Take ONE pre-batch git ref:
+   `pre_rem_ref=$(git stash create -u 2>/dev/null || git rev-parse HEAD)`.
+   In a SINGLE message, fire N hack-remediation coordination agents
+   (Appendix I, `MODE = hack-remediation`), one per hack in the batch,
+   each with brief: "Convert the hack described in DEC-NNN into a
+   clean implementation. Read the DEC for what was sacrificed. Read
+   the relevant workstream's SUMMARY.md and the files mentioned in
+   the hack. Implement the clean fix. Run only the affected
+   workstream's `make test-ws-<NN>` to confirm your local change
+   passes; do NOT run the demo script (the team lead validates the
+   batch as a whole after all parallel agents return). Return
+   pass/fail with `files_changed`."
 
-5. **Validate the result:**
-   - BEFORE dispatching the remediation agent, take a git ref:
-     `pre_rem_ref=$(git stash create -u 2>/dev/null || git rev-parse HEAD)`.
-   - On agent success: re-run the affected demo via
-     `RUN_SUFFIX=-rem ./scripts/run-checkpoint.sh CP<N>`. If the
-     demo still passes, the clean fix sticks. If the demo fails,
-     blanket-revert: `git checkout "$pre_rem_ref" -- .`. This is
-     safer than per-file revert because the agent's `files_changed`
-     list is capped at 10 entries; a fix touching more files would
-     leave a contaminated tree on per-file revert.
-   - On agent failure: nothing should have been committed (the
-     agent's prompt requires it to leave files untouched on failure
-     — see Appendix I `hack-remediation`). Belt-and-suspenders:
-     blanket revert anyway with `git checkout "$pre_rem_ref" -- .`.
+5. **Validate the batch:**
+   - Wait for all N parallel agents to return.
+   - For each agent that returned failure: ignore (its files should
+     be untouched per Appendix I; if not, the blanket revert below
+     handles it).
+   - Run the gating CPs ONCE for the batch:
+     `RUN_SUFFIX=-rem ./scripts/run-checkpoint.sh CP<N>` for each
+     CP gated by any successful agent in the batch. Run multiple
+     CPs in parallel (separate worktrees per the script).
+   - If ALL gated CPs still pass: batch sticks. For each successful
+     agent, supersede its hack DEC with a clean DEC (step 6).
+   - If ANY gated CP fails: BLANKET REVERT THE WHOLE BATCH —
+     `git checkout "$pre_rem_ref" -- .`. Do NOT try to triage which
+     agent caused the regression in this iteration. Mark each
+     successful agent's hack as a failed attempt (step 6 failure
+     path) and fall back to size-1 batches for the next iteration
+     so failures are individually attributable.
 
 6. **Record the outcome as a new DEC:**
    - Success: new DEC with status `decided`. Cite the original hack

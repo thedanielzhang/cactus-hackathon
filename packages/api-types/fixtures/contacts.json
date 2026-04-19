@@ -1,0 +1,18 @@
+{
+  "alice": [
+    {
+      "id": "c1",
+      "owner_id": "alice",
+      "peer_id": "bob",
+      "display_name": "Bob"
+    }
+  ],
+  "bob": [
+    {
+      "id": "c2",
+      "owner_id": "bob",
+      "peer_id": "alice",
+      "display_name": "Alice"
+    }
+  ]
+}

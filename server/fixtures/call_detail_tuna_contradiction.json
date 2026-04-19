@@ -1,0 +1,110 @@
+{
+  "id": "call_tuna_contradiction",
+  "caller_id": "alice",
+  "callee_id": "bob",
+  "started_at": "2026-04-19T18:00:00Z",
+  "ended_at": "2026-04-19T18:00:30Z",
+  "parts": [
+    {
+      "kind": "utterance",
+      "ts": "2026-04-19T18:00:02.100Z",
+      "seq": 1,
+      "payload": {
+        "speaker": "self",
+        "text": "Hey Bob, I need salmon for tomorrow.",
+        "confirmed": true
+      }
+    },
+    {
+      "kind": "topic_changed",
+      "ts": "2026-04-19T18:00:02.200Z",
+      "seq": 2,
+      "payload": {
+        "topic_id": "t1",
+        "label": "introducing need"
+      }
+    },
+    {
+      "kind": "tool_staged",
+      "ts": "2026-04-19T18:00:02.500Z",
+      "seq": 3,
+      "staging_id": "salmon011aaa",
+      "payload": {
+        "tool": "check_local_inventory",
+        "args": { "item": "salmon", "quantity_lb": 15 },
+        "reason": "Caller mentioned salmon."
+      }
+    },
+    {
+      "kind": "utterance",
+      "ts": "2026-04-19T18:00:05.400Z",
+      "seq": 4,
+      "payload": {
+        "speaker": "self",
+        "text": "Actually, I meant tuna. Sorry.",
+        "confirmed": true
+      }
+    },
+    {
+      "kind": "topic_changed",
+      "ts": "2026-04-19T18:00:05.500Z",
+      "seq": 5,
+      "payload": {
+        "topic_id": "t2",
+        "label": "correcting request"
+      }
+    },
+    {
+      "kind": "tool_discarded",
+      "ts": "2026-04-19T18:00:05.700Z",
+      "seq": 6,
+      "staging_id": "salmon011aaa",
+      "payload": {
+        "tool": "check_local_inventory",
+        "args": { "item": "salmon", "quantity_lb": 15 },
+        "reason": "Caller contradicted: actually wanted tuna."
+      }
+    },
+    {
+      "kind": "tool_staged",
+      "ts": "2026-04-19T18:00:05.900Z",
+      "seq": 7,
+      "staging_id": "tuna022bbb2",
+      "payload": {
+        "tool": "check_local_inventory",
+        "args": { "item": "tuna", "quantity_lb": 10 },
+        "reason": "Caller corrected to tuna."
+      }
+    },
+    {
+      "kind": "tool_committed",
+      "ts": "2026-04-19T18:00:10.200Z",
+      "seq": 8,
+      "staging_id": "tuna022bbb2",
+      "payload": {
+        "tool": "check_local_inventory",
+        "args": { "item": "tuna", "quantity_lb": 10 },
+        "result_summary": "OK: 12 lb tuna in stock."
+      }
+    },
+    {
+      "kind": "topic_changed",
+      "ts": "2026-04-19T18:00:14.100Z",
+      "seq": 9,
+      "payload": {
+        "topic_id": "t3",
+        "label": "closing"
+      }
+    },
+    {
+      "kind": "utterance",
+      "ts": "2026-04-19T18:00:20.000Z",
+      "seq": 10,
+      "payload": {
+        "speaker": "self",
+        "text": "Thanks, Bob.",
+        "confirmed": true
+      }
+    }
+  ]
+}

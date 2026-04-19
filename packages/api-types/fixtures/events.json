@@ -1,0 +1,140 @@
+[
+  {
+    "event_id": "01H8KQWZXN2P3M4V5R6S7T8U9W",
+    "call_id": "call_demo_salmon_001",
+    "kind": "call_started",
+    "subject": "call_started",
+    "schema_version": "1",
+    "seq": 1,
+    "ts": "2026-04-19T10:00:00.000Z",
+    "correlation_id": null,
+    "causation_id": null,
+    "payload": {
+      "kind": "call_started",
+      "caller_id": "alice",
+      "callee_id": "bob"
+    }
+  },
+  {
+    "event_id": "01H8KQWZXN2P3M4V5R6S7T8U9X",
+    "call_id": "call_demo_salmon_001",
+    "kind": "utterance",
+    "subject": "utterance",
+    "schema_version": "1",
+    "seq": 2,
+    "ts": "2026-04-19T10:00:02.500Z",
+    "correlation_id": null,
+    "causation_id": null,
+    "payload": {
+      "kind": "utterance",
+      "speaker": "self",
+      "text": "Hey Bob, I need salmon for tomorrow.",
+      "confirmed": true,
+      "ts_started": "2026-04-19T10:00:00.000Z",
+      "ts_ended": "2026-04-19T10:00:02.500Z"
+    }
+  },
+  {
+    "event_id": "01H8KQWZXN2P3M4V5R6S7T8U9Y",
+    "call_id": "call_demo_salmon_001",
+    "kind": "topic_changed",
+    "subject": "topic_changed",
+    "schema_version": "1",
+    "seq": 3,
+    "ts": "2026-04-19T10:00:03.100Z",
+    "correlation_id": null,
+    "causation_id": null,
+    "payload": {
+      "kind": "topic_changed",
+      "topic_id": "topic_intro",
+      "label": "introducing need",
+      "prev_topic_id": null,
+      "confidence": 0.78
+    }
+  },
+  {
+    "event_id": "01H8KQWZXN2P3M4V5R6S7T8U9Z",
+    "call_id": "call_demo_salmon_001",
+    "kind": "tool_staged",
+    "subject": "tool_staged",
+    "schema_version": "1",
+    "seq": 4,
+    "ts": "2026-04-19T10:00:03.800Z",
+    "correlation_id": null,
+    "causation_id": null,
+    "payload": {
+      "kind": "tool_staged",
+      "staging_id": "5f96b73f1c88",
+      "tool": "check_local_inventory",
+      "args": {"item": "salmon"},
+      "rationale": "Buyer expressed need for salmon; check inventory before quoting.",
+      "tool_kind": "local"
+    }
+  },
+  {
+    "event_id": "01H8KQX01N2P3M4V5R6S7T8UA0",
+    "call_id": "call_demo_salmon_001",
+    "kind": "tool_committed",
+    "subject": "tool_committed",
+    "schema_version": "1",
+    "seq": 5,
+    "ts": "2026-04-19T10:00:14.000Z",
+    "correlation_id": null,
+    "causation_id": null,
+    "payload": {
+      "kind": "tool_committed",
+      "staging_id": "5f96b73f1c88",
+      "tool": "check_local_inventory",
+      "args": {"item": "salmon"}
+    }
+  },
+  {
+    "event_id": "01H8KQX02N2P3M4V5R6S7T8UA1",
+    "call_id": "call_demo_salmon_001",
+    "kind": "tool_discarded",
+    "subject": "tool_discarded",
+    "schema_version": "1",
+    "seq": 6,
+    "ts": "2026-04-19T10:00:14.100Z",
+    "correlation_id": null,
+    "causation_id": null,
+    "payload": {
+      "kind": "tool_discarded",
+      "staging_id": "a3f2b1c4d5e6",
+      "reason": "Buyer switched to tuna; salmon inventory check no longer relevant."
+    }
+  },
+  {
+    "event_id": "01H8KQX03N2P3M4V5R6S7T8UA2",
+    "call_id": "call_demo_salmon_001",
+    "kind": "tool_result",
+    "subject": "tool_result",
+    "schema_version": "1",
+    "seq": 7,
+    "ts": "2026-04-19T10:00:14.500Z",
+    "correlation_id": null,
+    "causation_id": null,
+    "payload": {
+      "kind": "tool_result",
+      "staging_id": "5f96b73f1c88",
+      "status": "ok",
+      "result": {"in_stock_pounds": 22},
+      "summary": "22 lbs of salmon in stock."
+    }
+  },
+  {
+    "event_id": "01H8KQX04N2P3M4V5R6S7T8UA3",
+    "call_id": "call_demo_salmon_001",
+    "kind": "call_ended",
+    "subject": "call_ended",
+    "schema_version": "1",
+    "seq": 8,
+    "ts": "2026-04-19T10:03:00.000Z",
+    "correlation_id": null,
+    "causation_id": null,
+    "payload": {
+      "kind": "call_ended",
+      "reason": "hangup"
+    }
+  }
+]

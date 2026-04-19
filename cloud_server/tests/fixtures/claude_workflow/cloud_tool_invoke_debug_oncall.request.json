@@ -1,0 +1,15 @@
+{
+  "_schema_version": 1,
+  "call_id": "call-demo",
+  "user_id": "bob",
+  "args": {
+    "error_text": "KafkaTimeoutError at 12:04",
+    "hypothesis": "broker rebalance"
+  },
+  "conversation_context": {
+    "utterances": [
+      {"speaker": "self", "text": "Kafka's timing out", "confirmed": true}
+    ]
+  },
+  "staging_id": null
+}

@@ -1,0 +1,30 @@
+{
+  "name": "@cactus/local-tools",
+  "version": "0.0.0",
+  "private": true,
+  "description": "WS-10 (R-09) — On-device tool implementations: update_local_todo + check_local_inventory. Pure cross-platform logic against an injected LocalStore. Mobile/desktop apps re-export from here; only the LocalStore adapter (expo-file-system vs idb-keyval) differs by platform.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./manifest": "./src/manifest.ts",
+    "./tools": "./src/tools.ts",
+    "./executor": "./src/executor.ts",
+    "./test-utils": "./src/test-utils.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@cactus/api-types": "workspace:*",
+    "@cactus/dispatcher": "workspace:*",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "typescript": "5.6.3",
+    "vitest": "2.1.4"
+  }
+}

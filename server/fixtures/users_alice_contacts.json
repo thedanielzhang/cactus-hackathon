@@ -1,0 +1,8 @@
+[
+  {
+    "id": "contact_alice_bob",
+    "owner_id": "alice",
+    "peer_id": "bob",
+    "display_name": "Bob"
+  }
+]

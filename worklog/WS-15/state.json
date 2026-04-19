@@ -1,0 +1,26 @@
+{
+  "workstream": "WS-15",
+  "name": "Desktop parity client (Next.js 15 App Router)",
+  "phase": "1.2",
+  "mode": "impl-and-verify",
+  "status": "complete-hacked",
+  "iteration_count": 2,
+  "last_phase": "C",
+  "last_dispatch_ts": "2026-04-19T03:02:30Z",
+  "timestamp_utc": "2026-04-19T03:02:30Z",
+  "r_ids": ["R-18"],
+  "deps_declared": ["WS-00", "WS-03", "WS-07", "WS-09", "WS-04", "WS-10", "WS-13"],
+  "leaf": true,
+  "escalations": [],
+  "test_summary": {
+    "vitest_files": 11,
+    "vitest_tests_passed": 41,
+    "vitest_tests_failed": 0,
+    "tsc_noemit": "clean",
+    "make_target": "test-ws-15",
+    "acceptance_passed": true,
+    "regression_passed": true,
+    "playwright_acceptance_deferred": true,
+    "playwright_deferral_reason": "HACK-FRIENDLY resume-brief instruction: vitest + tsc sufficient for WS-15 green. A-CP1/CP2/CP3 live-browser Playwright specs live in apps/desktop/tests/e2e/ as Phase 2 hack-pass deliverable."
+  }
+}

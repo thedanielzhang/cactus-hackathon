@@ -1,0 +1,17 @@
+{
+  "response": "",
+  "functionCalls": [
+    {
+      "name": "review_staged_call",
+      "arguments": {
+        "reason": "Topic resolved cleanly; speaker confirmed salmon quantity and price; staging is consistent with the resolved topic.",
+        "decision": "commit",
+        "confidence": 0.92
+      }
+    }
+  ],
+  "thinking": null,
+  "timeToFirstTokenMs": 234,
+  "totalTimeMs": 812,
+  "confidence": 0.92
+}

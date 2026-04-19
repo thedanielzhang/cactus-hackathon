@@ -1,0 +1,130 @@
+{
+  "id": "call_salmon_demo",
+  "caller_id": "alice",
+  "callee_id": "bob",
+  "started_at": "2026-04-19T17:00:00Z",
+  "ended_at": "2026-04-19T17:00:22Z",
+  "parts": [
+    {
+      "kind": "utterance",
+      "ts": "2026-04-19T17:00:02.400Z",
+      "seq": 1,
+      "payload": {
+        "speaker": "self",
+        "text": "Hey Bob, I need salmon for tomorrow.",
+        "confirmed": true
+      }
+    },
+    {
+      "kind": "topic_changed",
+      "ts": "2026-04-19T17:00:02.500Z",
+      "seq": 2,
+      "payload": {
+        "topic_id": "t1",
+        "label": "introducing need"
+      }
+    },
+    {
+      "kind": "utterance",
+      "ts": "2026-04-19T17:00:04.100Z",
+      "seq": 3,
+      "payload": {
+        "speaker": "peer",
+        "text": "How much do you need?",
+        "confirmed": true
+      }
+    },
+    {
+      "kind": "utterance",
+      "ts": "2026-04-19T17:00:06.400Z",
+      "seq": 4,
+      "payload": {
+        "speaker": "self",
+        "text": "I need 15 pounds of salmon.",
+        "confirmed": true
+      }
+    },
+    {
+      "kind": "topic_changed",
+      "ts": "2026-04-19T17:00:06.500Z",
+      "seq": 5,
+      "payload": {
+        "topic_id": "t2",
+        "label": "negotiating quantity"
+      }
+    },
+    {
+      "kind": "tool_staged",
+      "ts": "2026-04-19T17:00:06.800Z",
+      "seq": 6,
+      "staging_id": "aaa111aaa111",
+      "payload": {
+        "tool": "check_local_inventory",
+        "args": { "item": "salmon", "quantity_lb": 15 },
+        "reason": "Caller requested salmon quantity; check inventory."
+      }
+    },
+    {
+      "kind": "tool_staged",
+      "ts": "2026-04-19T17:00:07.100Z",
+      "seq": 7,
+      "staging_id": "bbb222bbb222",
+      "payload": {
+        "tool": "check_local_inventory",
+        "args": { "item": "tuna", "quantity_lb": 10 },
+        "reason": "Speculative: caller may have meant tuna (hedge)."
+      }
+    },
+    {
+      "kind": "utterance",
+      "ts": "2026-04-19T17:00:09.900Z",
+      "seq": 8,
+      "payload": {
+        "speaker": "peer",
+        "text": "Let me check inventory. We've got 25 pounds in stock.",
+        "confirmed": true
+      }
+    },
+    {
+      "kind": "tool_discarded",
+      "ts": "2026-04-19T17:00:10.100Z",
+      "seq": 9,
+      "staging_id": "bbb222bbb222",
+      "payload": {
+        "tool": "check_local_inventory",
+        "args": { "item": "tuna", "quantity_lb": 10 },
+        "reason": "Caller confirmed salmon; tuna hedge no longer needed."
+      }
+    },
+    {
+      "kind": "tool_committed",
+      "ts": "2026-04-19T17:00:10.200Z",
+      "seq": 10,
+      "staging_id": "aaa111aaa111",
+      "payload": {
+        "tool": "check_local_inventory",
+        "args": { "item": "salmon", "quantity_lb": 15 },
+        "result_summary": "OK: 25 lb salmon in stock, 15 lb reservable."
+      }
+    },
+    {
+      "kind": "topic_changed",
+      "ts": "2026-04-19T17:00:14.300Z",
+      "seq": 11,
+      "payload": {
+        "topic_id": "t3",
+        "label": "closing"
+      }
+    },
+    {
+      "kind": "utterance",
+      "ts": "2026-04-19T17:00:19.900Z",
+      "seq": 12,
+      "payload": {
+        "speaker": "self",
+        "text": "Thanks Bob, I'll see you tomorrow.",
+        "confirmed": true
+      }
+    }
+  ]
+}

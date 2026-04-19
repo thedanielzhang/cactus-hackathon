@@ -1,0 +1,83 @@
+{
+  "workstream": "WS-11",
+  "mode": "impl-and-verify",
+  "status": "green",
+  "phase": "1.2-session-3",
+  "r_ids_owned": ["R-10-direct-half"],
+  "deps_satisfied": ["WS-00", "WS-04"],
+  "deps_referenced_but_untouched": [],
+  "files_created": [
+    "cloud_server/tools/__init__.py",
+    "cloud_server/tools/registry.py",
+    "cloud_server/tools/direct/__init__.py",
+    "cloud_server/tools/direct/stub.py",
+    "cloud_server/tools/direct/oauth_stub.py",
+    "worklog/WS-11/impl-mocks-1-1776589000241245.md",
+    "worklog/WS-11/SUMMARY.md",
+    "worklog/WS-11/state.json"
+  ],
+  "files_modified": [],
+  "mock_contracts_published": [
+    {
+      "surface": "POST /tools/{tool_name}/invoke",
+      "request_model": "cloud_server.tools.direct.stub.ToolInvokeRequest",
+      "response_model": "cloud_server.events.schemas.ToolResultPayload",
+      "stub_body": {
+        "kind": "tool_result",
+        "staging_id": "000000000000",
+        "status": "ok",
+        "result": {"mocked": true, "tool": "<tool_name>"},
+        "summary": "stub -- real impl pending Phase 1.2"
+      },
+      "consumers": ["WS-09", "WS-12", "WS-13", "WS-14", "WS-15"]
+    },
+    {
+      "surface": "cloud_server.tools.registry.register_handler",
+      "consumers": ["WS-12"]
+    },
+    {
+      "surface": "cloud_server.tools.registry.TOOL_METADATA",
+      "consumers": ["WS-13"]
+    },
+    {
+      "surface": "GET /oauth/google/start",
+      "stub_status": 501,
+      "consumers": []
+    },
+    {
+      "surface": "GET /oauth/google/callback",
+      "stub_status": 501,
+      "consumers": []
+    }
+  ],
+  "smoke_verification": {
+    "import_ok": true,
+    "fastapi_builds": true,
+    "stub_invoke_returns_ok": true,
+    "unknown_tool_404": true,
+    "missing_field_422": true,
+    "staging_id_echo": true,
+    "oauth_501": true,
+    "handler_dispatch": true,
+    "duplicate_registration_guard": true
+  },
+  "acceptance_brief": "met",
+  "acceptance_mocks": "met",
+  "session_3_verification": {
+    "make_test_ws_11": "87 passed, 3 skipped (consumer fixtures not on disk), 2 deselected (slow)",
+    "test_oauth_flow_py": "3/3 passed",
+    "curl_equivalent_log_purchase": "passes via ws_11_integration_invoke_e2e + ws_11_oauth_flow"
+  },
+  "session_3_files_modified": [
+    "cloud_server/tests/conftest.py"
+  ],
+  "session_3_fix": "sqlite_with_schema fixture now opens connection with check_same_thread=False so FastAPI TestClient (anyio worker thread) can call SqliteUserGoogleTokensRepo methods",
+  "deferred_to_later": [
+    "cloud_server/app/create_app mounting of WS-11 routers (coord with WS-04 /oauth/google/* routes required)",
+    "WS-09/14/15 consumer fixture JSON (tools-invoke-consumer/*.json)",
+    "tier-2 slow real-Sheets tests (opt-in)",
+    "cleanup of deprecated oauth_stub.py"
+  ],
+  "escalations": [],
+  "dec_touchpoints": ["DEC-001", "DEC-002", "DEC-009", "DEC-012", "DEC-013"]
+}

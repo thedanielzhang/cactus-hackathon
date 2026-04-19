@@ -1,0 +1,32 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": false,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "types": [],
+    "paths": {
+      "@cactus/api-types": ["../../packages/api-types/src/index.ts"],
+      "@cactus/api-types/*": ["../../packages/api-types/*"],
+      "@cactus/dispatcher": ["../../packages/dispatcher/src/index.ts"],
+      "@cactus/dispatcher/*": ["../../packages/dispatcher/*"],
+      "@cactus/dispatcher/test-utils": [
+        "../../packages/dispatcher/src/test-utils.ts"
+      ],
+      "@cactus/local-tools": ["../../packages/local-tools/src/index.ts"],
+      "@cactus/local-tools/manifest": ["../../packages/local-tools/src/manifest.ts"],
+      "@cactus/local-tools/tools": ["../../packages/local-tools/src/tools.ts"],
+      "@cactus/local-tools/executor": ["../../packages/local-tools/src/executor.ts"],
+      "@cactus/local-tools/test-utils": ["../../packages/local-tools/src/test-utils.ts"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
+}

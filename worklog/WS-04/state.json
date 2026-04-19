@@ -1,0 +1,34 @@
+{
+  "workstream_id": "WS-04",
+  "iteration_count": 2,
+  "last_phase": "impl-and-verify-complete-hacked",
+  "last_dispatch_ts": "2026-04-19T09:45:00Z",
+  "acceptance_passed": true,
+  "regression_passed": true,
+  "status": "complete-hacked",
+  "acceptance_command": "pytest cloud_server/tests/test_rest.py",
+  "acceptance_result": "21 passed in 0.26s",
+  "make_target": "make test-ws-04",
+  "mocks_published_at": [
+    "packages/api-types/src/msw/handlers.ts",
+    "packages/api-types/src/msw/index.ts",
+    "packages/api-types/fixtures/users.json",
+    "packages/api-types/fixtures/contacts.json",
+    "cloud_server/rest/__init__.py",
+    "cloud_server/rest/stub.py",
+    "packages/api-types/package.json"
+  ],
+  "impl_files_this_session": [
+    "cloud_server/tests/test_rest.py",
+    "cloud_server/app.py",
+    "Makefile",
+    "worklog/WS-04/escalation-1.md"
+  ],
+  "escalations": [
+    "worklog/WS-04/escalation-1.md"
+  ],
+  "hacks": [
+    "H-1: Agent tool unavailable in this runtime; WS lead authored impl + test files directly per the session-3 dispatch brief fallback. See escalation-1.md."
+  ],
+  "notes": "Phase 1.2 acceptance passes: `pytest cloud_server/tests/test_rest.py` is 21/21 green; `make test-ws-04` added; `curl /users` returns Alice + Bob. OAuth callback uses respx to mock Google's token endpoint — no live network in CI. Bulk of production code (queries, routes, connection, oauth) authored in prior sessions; this session shipped the acceptance test file, Makefile target, and OAuth credential injection kwargs on create_app. Regression samples across WS-00, WS-02, WS-07, WS-13 remain green."
+}

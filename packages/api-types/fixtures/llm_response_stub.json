@@ -1,0 +1,22 @@
+{
+  "response": "",
+  "functionCalls": [
+    {
+      "name": "STAGE_CALLS",
+      "arguments": {
+        "topic_guess": "negotiating_quantity",
+        "staged_tool_calls": [
+          {
+            "tool": "check_local_inventory",
+            "args": {"item": "salmon"},
+            "rationale": "Alice asked about salmon quantity"
+          }
+        ]
+      }
+    }
+  ],
+  "thinking": null,
+  "timeToFirstTokenMs": 234,
+  "totalTimeMs": 812,
+  "confidence": 0.89
+}

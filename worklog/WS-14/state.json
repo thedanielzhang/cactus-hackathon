@@ -1,0 +1,33 @@
+{
+  "workstream": "WS-14",
+  "title": "iOS app screens (Expo Router)",
+  "mode": "impl-and-verify",
+  "status": "in-flight",
+  "r_ids": ["R-15", "R-16", "R-17"],
+  "leaf": true,
+  "iteration_count": 0,
+  "last_phase": "B-dispatch",
+  "last_dispatch_ts": "2026-04-19T09:15:22Z",
+  "phase_a_summary": {
+    "mode": "mocks-only",
+    "status": "partial",
+    "files_written": [
+      "apps/mobile/app/_layout.tsx",
+      "apps/mobile/app/(tabs)/_layout.tsx",
+      "apps/mobile/app/(tabs)/contacts.tsx",
+      "apps/mobile/app/(tabs)/tools.tsx",
+      "apps/mobile/app/call/[id].tsx",
+      "apps/mobile/src/lib/fixtures.ts",
+      "apps/mobile/src/screens/useCallStore.ts"
+    ]
+  },
+  "deps": {
+    "WS-00": "on-disk (complete)",
+    "WS-03": "on-disk peer.mock.ts",
+    "WS-04": "msw handlers on disk @cactus/api-types/msw",
+    "WS-09": "on-disk createMockDispatcher",
+    "WS-13": "msw handlers stub at @cactus/api-types/msw"
+  },
+  "escalations": [],
+  "verification": {}
+}

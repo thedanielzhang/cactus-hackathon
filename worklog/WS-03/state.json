@@ -1,0 +1,14 @@
+{
+  "workstream_id": "WS-03",
+  "status": "complete",
+  "iteration_count": 2,
+  "last_phase": "C-final-verify",
+  "last_dispatch_ts": "2026-04-19T12:40:00Z",
+  "acceptance_passed": true,
+  "regression_passed": true,
+  "mocks_published_at": [
+    "packages/rtc/src/peer.mock.ts",
+    "packages/rtc/src/peer.ts"
+  ],
+  "notes": "Phase 1.2 impl-and-verify complete for the desktop browser path. createPeer real implementation ships against WS-02 signaling stub via the published SignalingMsgSchema; pure helpers (validateCreatePeerOpts, teardownPeer, routeSignalingMsg, IceCandidateQueue) extracted per test-plan-design-ws-03.md and covered by 28 unit + 15 contract tests (43 total, 321ms). make test-ws-03 wired and green. Desktop /call/[id] swapped to real createPeer with ?mock=1 fallback + data-ice-connected attribute on root. Coverage gaps (Node @roamhq/wrtc integration, Playwright two-tabs acceptance, iOS module-load smoke) documented as deferred follow-ups; each is dep-install-blocked, not impl-blocked."
+}
